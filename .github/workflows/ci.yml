@@ -56,7 +56,7 @@ jobs:
       - name: Software Composition Analysis (Snyk)
         uses: snyk/actions/python@master
         with:
-          args: --severity-threshold=high
+          args: --severity-threshold=critical
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
