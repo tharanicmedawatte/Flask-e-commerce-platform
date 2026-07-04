@@ -13,7 +13,7 @@ flask-login==0.6.3
 Flask-SQLAlchemy==3.1.1
 SQLAlchemy==2.0.31
 PyMySQL==1.1.1          # pure-Python MySQL driver (no C deps needed)
-cryptography==42.0.8    # required by PyMySQL for auth plugins
+cryptography==48.0.1    # required by PyMySQL for auth plugins
 
 # --- Migrations ---------------------------------------------------------------
 Flask-Migrate==4.0.7    # Alembic wrapper for Flask
@@ -46,7 +46,7 @@ Flask-Talisman==1.1.0   # CSP, HSTS, and other security headers
 python-dotenv==1.0.1    # loads .env into os.environ
 
 # --- CORS (Next.js frontend calls Flask API) ----------------------------------
-Flask-CORS==4.0.1
+Flask-CORS==6.0.0
 
 # --- Serialisation ------------------------------------------------------------
 marshmallow==3.21.3     # optional — useful if you later add schema validation
@@ -55,4 +55,4 @@ marshmallow==3.21.3     # optional — useful if you later add schema validation
 pytest==8.2.2
 pytest-flask==1.3.0
 coverage==7.5.4
-gunicorn==22.0.0
+gunicorn==23.0.0
