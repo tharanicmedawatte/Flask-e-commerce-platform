@@ -19,7 +19,7 @@ cryptography==48.0.1    # required by PyMySQL for auth plugins
 Flask-Migrate==4.0.7    # Alembic wrapper for Flask
 
 # --- Auth0 (JWT validation) ---------------------------------------------------
-python-jose==3.3.0      # JWT decode / verify (used by Auth0TokenService)
+python-jose==3.5.0      # JWT decode / verify (used by Auth0TokenService)
 requests==2.32.3        # HTTP calls to Auth0 JWKS endpoint
 
 # --- Stripe -------------------------------------------------------------------
