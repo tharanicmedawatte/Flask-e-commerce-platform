@@ -39,11 +39,24 @@ def create_app(config_name: str | None = None) -> Flask:
 
     # Security headers
     Talisman(
-        app,
-        force_https=app.config.get("TALISMAN_FORCE_HTTPS", False),
-        content_security_policy=app.config.get("CONTENT_SECURITY_POLICY", {}),
-        content_security_policy_nonce_in=["script-src"],
-    )
+    app,
+    force_https=app.config.get("TALISMAN_FORCE_HTTPS", False),
+    strict_transport_security=app.config.get("TALISMAN_FORCE_HTTPS", False),
+    strict_transport_security_max_age=31536000,        # 1 year
+    strict_transport_security_include_subdomains=True,
+    strict_transport_security_preload=True,
+    content_security_policy=app.config.get("CONTENT_SECURITY_POLICY", {}),
+    content_security_policy_nonce_in=["script-src"],
+    referrer_policy="strict-origin-when-cross-origin",
+    permissions_policy={
+        "geolocation": "()",
+        "camera": "()",
+        "microphone": "()",
+        "payment": "(self)",
+    },
+    x_content_type_options=True,
+    x_xss_protection=True,
+)
 
     # ── Import models ─────────────────────────────────────────────────────────
     with app.app_context():
