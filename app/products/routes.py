@@ -234,7 +234,7 @@ def add_to_cart():
     return _ok(cart, 201)
 
 
-@products_bp.route("/cart/<int:item_id>", methods=["PUT"])
+@products_bp.route("/cart/<item_id>", methods=["PUT"])
 @csrf.exempt
 @login_required
 def update_cart_item(item_id: int):
@@ -273,7 +273,7 @@ def update_cart_item(item_id: int):
     return _ok(cart)
 
 
-@products_bp.route("/cart/<int:item_id>", methods=["DELETE"])
+@products_bp.route("/cart/<item_id>", methods=["DELETE"])
 @csrf.exempt
 @login_required
 def remove_cart_item(item_id: int):

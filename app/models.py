@@ -193,8 +193,8 @@ class AuditLog(db.Model):
     """
 
     __tablename__ = "audit_logs"
-
-    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(__import__('uuid').uuid4()))
+    
 
     # Nullable — allows logging events before a user row exists
     user_id = db.Column(

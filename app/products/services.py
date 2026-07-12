@@ -278,7 +278,7 @@ class CartService:
         return cart.to_dict(), ""
 
     @staticmethod
-    def update_item(user_id: str, item_id: int, quantity: int) -> tuple[dict, str]:
+    def update_item(user_id: str, item_id: str, quantity: int) -> tuple[dict, str]:
         """
         Set a cart item's quantity. Setting quantity to 0 removes the item.
 
@@ -327,7 +327,7 @@ class CartService:
         return CartService.get_cart(user_id), ""
 
     @staticmethod
-    def remove_item(user_id: str, item_id: int) -> tuple[dict, str]:
+    def remove_item(user_id: str, item_id: str) -> tuple[dict, str]:
         """
         Remove a single item from the cart.
 
