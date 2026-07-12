@@ -127,6 +127,12 @@ def sync_user():
     # Verify token signature, expiry, audience, issuer with Auth0
     auth0_payload = Auth0TokenService.verify(token)
     if not auth0_payload:
+        AuditLog.record(
+            event="LOGIN_FAILED_INVALID_TOKEN",
+            ip_address=_get_ip(),
+            user_agent=_get_ua(),
+        )
+        db.session.commit()
         return jsonify({"error": "Invalid or expired token."}), 401
 
     # Sync to MySQL — creates new row or updates existing
@@ -181,6 +187,12 @@ def me():
 
     auth0_payload = Auth0TokenService.verify(token)
     if not auth0_payload:
+        AuditLog.record(
+            event="ACCESS_DENIED_INVALID_TOKEN",
+            ip_address=_get_ip(),
+            user_agent=_get_ua(),
+        )
+        db.session.commit()
         return jsonify({"error": "Invalid or expired token."}), 401
 
     auth0_id = auth0_payload.get("sub")
