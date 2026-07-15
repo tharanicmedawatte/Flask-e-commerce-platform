@@ -12,6 +12,14 @@ from app.extensions import db, migrate, limiter, login_manager, mail, csrf
 def create_app(config_name: str | None = None) -> Flask:
     app = Flask(__name__)
 
+    app.config["SERVER_NAME"] = None
+
+    # Remove server version header — don't expose Flask/Werkzeug version to attackers
+    @app.after_request
+    def remove_server_header(response):
+        response.headers["Server"] = "Maple & Moss"
+        return response
+
     # ── Config ────────────────────────────────────────────────────────────────
     from app.config import config_map
     cfg = config_name or os.getenv("FLASK_ENV", "development")
