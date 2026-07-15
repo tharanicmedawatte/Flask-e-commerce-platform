@@ -283,6 +283,13 @@ class ProductionConfig(Config):
     All required values must be set as environment variables.
     The app will refuse to start if any required variable is missing.
     """
+    # Cookie security settings
+    SESSION_COOKIE_SECURE   = True    # only send cookies over HTTPS
+    SESSION_COOKIE_HTTPONLY = True    # prevent JavaScript from reading cookies
+    SESSION_COOKIE_SAMESITE = "Strict"  # prevent CSRF via cross-site requests
+    REMEMBER_COOKIE_SECURE   = True
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SAMESITE = "Strict"
 
     DEBUG   = False
     TESTING = False
